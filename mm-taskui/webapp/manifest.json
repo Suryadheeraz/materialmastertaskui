@@ -1,0 +1,346 @@
+{
+    "_version": "1.26.0",
+    "sap.app": {
+        "id": "com.bosch.mmtaskui",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:basic",
+            "version": "1.8.4",
+            "toolsId": "b1f3a7c2-b821-47a7-a004-d87935d6f0f9"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/odata/v2/litemdg/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.82.2",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.f": {},
+                "sap.suite.ui.generic.template": {},
+                "sap.ui.comp": {},
+                "sap.ui.generic.app": {},
+                "sap.ui.table": {},
+                "sap.ushell": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.bosch.mmtaskui.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {}
+            },
+             "ManifestModel": {
+        "type": "sap.ui.model.json.JSONModel"
+      }
+ 
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "com.bosch.mmtaskui.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false
+            },
+            "routes": [
+                {
+                    "name": "RouteMyTaskUI",
+                    "pattern": ":?query:",
+                    "target": [
+                        "TargetMyTaskUI"
+                    ]
+                }
+            ],
+            "targets": {
+                "TargetMyTaskUI": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "MyTaskUI",
+                    "viewName": "MyTaskUI"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "com.bosch.mmtaskui.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "App"
+        }
+    },
+    "sap.cloud": {
+        "public": true,
+        "service": "mmtaskuiroute"
+    },
+    "sap.bpa.task": {
+        "_version": "1.0.0",
+        "outcomes": [
+            {
+                "id": "approve",
+                "label": "Approve"
+            },
+            {
+                "id": "reject",
+                "label": "Reject"
+            }
+        ],
+        "inputs": {
+            "$schema": "http://json-schema.org/draft-07/schema",
+            "title": "input",
+            "type": "object",
+            "required": [
+                "changeReqNumber",
+                "CurrentStep",
+                "Requested_By",
+                "Creation_Date",
+                "Creation_Time",
+                "Request_Status",
+                "Description"
+
+            ],
+            "properties": {
+                "changeReqNumber": {
+                    "type": "string",
+                    "title": "Change Request Number",
+                    "description": "Change Request Number"
+                },
+                "CurrentStep": {
+                    "type": "string",
+                    "title": "Current Step",
+                    "description": "Current Step"
+                },
+                "Requested_By": {
+                    "type": "string",
+                    "title": "Requested By",
+                    "description": "Requested By"
+                },
+                "Creation_Date": {
+                    "type": "string",
+                    "title": "Creation Date",
+                    "description": "Creation Date"
+                },
+                "Creation_Time": {
+                    "type": "string",
+                    "title": "Creation Time",
+                    "description": "Creation Time"
+                },
+                "Request_Status": {
+                    "type": "string",
+                    "title": "Request Status",
+                    "description": "Request Status"
+                },
+                "ApproverID":{
+                    "type": "string",
+                    "title": "Approver ID",
+                    "description": "Approver ID"
+                },
+                "Description": {
+                    "type": "string",
+                    "title": "Description",
+                    "description": "Description"
+                },
+                "DocumentationIndicator": {
+                    "type": "boolean",
+                    "title": "Documentation Indicator",
+                    "description": "Documentation Indicator"
+                },
+                "InspectionInterval": {
+                    "type": "string",
+                    "title": "Inspection Interval",
+                    "description": "Inspection Interval"
+                },
+                "QMPur": {
+                    "type": "boolean",
+                    "title": "QMPur",
+                    "description": "QM in Procurement Active"
+                },
+                "CertificateType": {
+                    "type": "string",
+                    "title": "CertificateType",
+                    "description": "Certificate Type"
+                },
+                "QMControlKey": {
+                    "type": "string",
+                    "title": "QMControlKey",
+                    "description": "QM Control Key"
+                },
+                 "MaterialNumber":{
+                     "type": "string",
+                    "title": "Material Number",
+                    "description": "Material Number"
+                }
+              
+            }
+        },
+        "outputs": {
+            "$schema": "http://json-schema.org/draft-07/schema",
+            "title": "output",
+            "type": "object",
+            "required": [
+                
+                "CurrentStep",
+                "Request_Status",
+                "ApproverID"
+            ],
+            "properties": {
+              
+                "CurrentStep": {
+                    "type": "string",
+                    "title": "Current Step",
+                    "description": "Current Step"
+                },
+                "Request_Status": {
+                    "type": "string",
+                    "title": "Request Status",
+                    "description": "Request Status"
+                },
+                 "ApproverID":{
+                    "type": "string",
+                    "title": "Approver ID",
+                    "description": "Approver ID"
+                },
+                "MaterialNumber":{
+                     "type": "string",
+                    "title": "Material Number",
+                    "description": "Material Number"
+                },
+                "DocumentationIndicator": {
+                    "type": "boolean",
+                    "title": "Documentation Indicator",
+                    "description": "Documentation Indicator"
+                },
+                "InspectionInterval": {
+                    "type": "string",
+                    "title": "Inspection Interval",
+                    "description": "Inspection Interval"
+                },
+                "QMPur": {
+                    "type": "boolean",
+                    "title": "QMPur",
+                    "description": "QM in Procurement Active"
+                },
+                "CertificateType": {
+                    "type": "string",
+                    "title": "CertificateType",
+                    "description": "Certificate Type"
+                },
+                "QMControlKey": {
+                    "type": "string",
+                    "title": "QMControlKey",
+                    "description": "QM Control Key"
+                },
+                "BaseQuantity": {
+                    "type": "number",
+                    "title": "BaseQuantity",
+                    "description": "Base Quantity"
+                },
+                "ProcessingTime": {
+                    "type": "number",
+                    "title": "ProcessingTime",
+                    "description": "Processing Time"
+                },
+                "InHouseProcessingTime": {
+                    "type": "number",
+                    "title": "InHouseProcessingTime",
+                    "description": "In-House Processing Time"
+                },
+                "ProductionSchedulingProfile": {
+                    "type": "string",
+                    "title": "ProductionSchedulingProfile",
+                    "description": "Production Scheduling Profile"
+                },
+                "ProductionUnit": {
+                    "type": "string",
+                    "title": "ProductionUnit",
+                    "description": "Production Unit"
+                },
+                "SetupTime": {
+                    "type": "number",
+                    "title": "SetupTime",
+                    "description": "Setup Time"
+                },
+                "ProductionSupervisor": {
+                    "type": "string",
+                    "title": "ProductionSupervisor",
+                    "description": "Production Supervisor"
+                },
+                "Interoperation": {
+                    "type": "number",
+                    "title": "Interoperation",
+                    "description": "Interoperation"
+                },
+                "OverdeliveryToleranceLimit": {
+                    "type": "number",
+                    "title": "OverdeliveryToleranceLimit",
+                    "description": "Overdelivery Tolerance Limit"
+                },
+                "UnderdeliveryToleranceLimit": {
+                    "type": "number",
+                    "title": "UnderdeliveryToleranceLimit",
+                    "description": "Underdelivery Tolerance Limit"
+                },
+                "UnlimitedDeliveryIndicator": {
+                    "type": "boolean",
+                    "title": "UnlimitedDeliveryIndicator",
+                    "description": "Unlimited Delivery Indicator"
+                }
+              
+            }
+        },
+        "category": "approval"
+    }
+}
