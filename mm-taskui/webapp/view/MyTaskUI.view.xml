@@ -1,0 +1,390 @@
+<mvc:View
+    controllerName="com.bosch.mmtaskui.controller.MyTaskUI"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:smartField="sap.ui.comp.smartfield"
+    xmlns="sap.m"
+>
+    <App id="dupapp">
+        <f:DynamicPage
+            id="dupdynamicPageId"
+            headerExpanded="true"
+            class="sapUiSmallMarginEnd"
+        >
+            <!-- DynamicPage Title -->
+            <f:title>
+                <f:DynamicPageTitle>
+                    <f:heading>
+                        <Title
+                            text="change Request: {context>/changeReqNumber}"
+                        />
+                    </f:heading>
+
+                    <f:expandedContent>
+                        <Label text="Change Request Desciption" />
+                    </f:expandedContent>
+                    <f:snappedContent>
+                        <Label text="Change Request Desciption" />
+                    </f:snappedContent>
+                    <f:snappedTitleOnMobile>
+                        <Title text="Change Request Desciption" />
+                    </f:snappedTitleOnMobile>
+                    <f:actions>
+                        <Button
+                            text="Validate"
+                            type="Emphasized"
+                            press="onValidatePress"
+                        />
+                    </f:actions>
+                </f:DynamicPageTitle>
+            </f:title>
+            <!-- DynamicPage Header -->
+            <f:header>
+                <f:DynamicPageHeader pinnable="true">
+                    <layout:HorizontalLayout allowWrapping="true">
+                        <layout:VerticalLayout class="sapUiMediumMarginEnd">
+                            <ObjectAttribute
+                                title="Change Type"
+                                text="Create"
+                            />
+                            <ObjectAttribute
+                                title="Requested By"
+                                text="Anupam Alok"
+                            />
+                            <ObjectAttribute
+                                title="Creation Date "
+                                text="10/11/2025"
+                            />
+                        </layout:VerticalLayout>
+
+                        <layout:VerticalLayout class="sapUiLargeMarginEnd">
+                            <ObjectAttribute title="Status" />
+                            <ObjectStatus
+                                text="In Process"
+                                state="Warning"
+                            />
+                        </layout:VerticalLayout>
+                        <layout:VerticalLayout>
+                            <ObjectAttribute
+                                title="Material Number"
+                                text="{context>/MaterialNumber}"
+                            />
+                            <ObjectAttribute
+                                title="Material Type"
+                                text="YFRT"
+                            />
+                            <ObjectAttribute
+                                title="Material Group"
+                                text=""
+                            />
+                        </layout:VerticalLayout>
+
+                        <ObjectAttribute
+                            title="Step"
+                            text="{context>/CurrentStep}"
+                        />
+                    </layout:HorizontalLayout>
+                </f:DynamicPageHeader>
+            </f:header>
+            <f:content>
+                <Wizard
+                    showNextButton="false"
+                    id="dupCreateProductWizard"
+                    complete="wizardCompletedHandler" currentStep="QualityManage"
+                >
+                    <WizardStep
+                        id="dupQualityManage"
+                        title="Quality Management"
+                    >
+                        <form:SimpleForm
+                            editable="{= ${context>/CurrentStep} === 'QualityManage' ? true : false}"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="4"
+                            adjustLabelSpan="false"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            singleContainerFullSize="false"
+                            class="sapUiSmallMarginEnd"
+                        >
+                            <form:content>
+                                <!-- <Label text="Documentation Indicator" />
+                                <Input
+                                    value="{context>/DocumentationIndicator}"
+                                    editable="{= ${context>/CurrentStep} === 'QualityManage' ? true : false}"
+                                /> -->
+                                <Label text="Documentation Indicator" />
+                                <CheckBox
+                                    select="onSelectDocInd"
+                                    selected="{= ${context>/DocumentationIndicator}}"
+                                    editable="{= ${context>/CurrentStep} === 'QualityManage' ? true : false}"
+                                />
+                                <Label text="Inspection Type" />
+                                <!-- <Input
+                                    value="{context>/InspectionInterval}"
+                                    editable="{= ${context>/CurrentStep} === 'QualityManage' ? true : false}"
+                                /> -->
+                                <ComboBox
+                                    editable="{= ${context>/CurrentStep} === 'QualityManage' ? true : false}"
+                                    showSecondaryValues="true"
+                                    selectedKey="{context>/InspectionInterval}"
+                                    items="{
+                                    path: 'oGlobalModel>/InspectionInd'
+                                }"
+                                >
+                                    <core:ListItem
+                                        key="{oGlobalModel>Value}"
+                                        text="{oGlobalModel>Value}"
+                                        additionalText="{oGlobalModel>Description}"
+                                    />
+                                </ComboBox>
+
+                                <Label text="QM in Procurement Active" />
+                                <CheckBox
+                                    selected="{context>/QMPur}"
+                                    editable="{= ${context>/CurrentStep} === 'QualityManage' ? true : false}"
+                                />
+
+                                <core:Title />
+                                <Label text="Certificate Type" />
+                                <ComboBox
+                                    selectedKey="{context>/CertificateType}"
+                                    editable="{= ${context>/CurrentStep} === 'QualityManage'}"
+                                    showSecondaryValues="true"
+                                    items="{ path: 'oGlobalModel>/CertificateTypes'}"
+                                >
+                                    <core:ListItem
+                                        key="{oGlobalModel>Value}"
+                                        text="{oGlobalModel>Value}"
+                                        additionalText="{oGlobalModel>Description}"
+                                    />
+                                </ComboBox>
+                                <Label text="QM Control Key" />
+                                <ComboBox
+                                    selectedKey="{context>/QMControlKey}"
+                                    editable="{= ${context>/CurrentStep} === 'QualityManage' ? true : false}"
+                                    showSecondaryValues="true"
+                                    items="{ path: 'oGlobalModel>/QMControlKeys'}"
+                                >
+                                    <core:ListItem
+                                        key="{oGlobalModel>Value}"
+                                        text="{oGlobalModel>Value}"
+                                        additionalText="{oGlobalModel>Description}"
+                                    />
+                                </ComboBox>
+                            </form:content>
+                        </form:SimpleForm>
+                        <Label
+                            text="Comment :"
+                            required="true"
+                            labelFor="customer-comment-field"
+                            class="sapUiSmallMarginBegin sapUiSmallMarginEnd sapUiSmallMarginTop"
+                        />
+                        <TextArea
+                            width="60rem"
+                            value="{context>/Comment}"
+                            editable="{= ${context>/CurrentStep} === 'QualityManage' ? true : false}"
+                        />
+                    </WizardStep>
+
+                    <WizardStep
+                        id="dupWorkSchedule"
+                        title="Work Schedule"
+                    >
+                        <form:SimpleForm
+                            editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="4"
+                            adjustLabelSpan="false"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            singleContainerFullSize="false"
+                        >
+                            <form:content>
+                                <Label
+                                    text="Base Quantity"
+                                    labelFor="baseQtyInput"
+                                />
+                                <Input
+                                    id="dupbaseQtyInput"
+                                    type="Number"
+                                    value="{context>/BaseQuantity}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                />
+
+                                <Label
+                                    text="Processing Time"
+                                    labelFor="procTimeInput"
+                                />
+                                <Input
+                                    id="dupprocTimeInput"
+                                    type="Number"
+                                    value="{context>/ProcessingTime}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                />
+
+                                <Label
+                                    text="In-House Production Time"
+                                    labelFor="inHouseProcInput"
+                                />
+                                <Input
+                                    id="dupinHouseProcInput"
+                                    type="Number"
+                                    value="{context>/InHouseProcessingTime}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                />
+
+                                <Label
+                                    text="Production Scheduling Profile"
+                                    labelFor="prodSchedInput"
+                                />
+                                <ComboBox
+                                    id="dupprodSchedInput"
+                                    selectedKey="{context>/ProductionSchedulingProfile}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                    showSecondaryValues="true"
+                                    items="{ path: 'oGlobalModel>/SchedulingProfiles' }"
+                                >
+                                    <core:ListItem
+                                        key="{oGlobalModel>Value}"
+                                        text="{oGlobalModel>Value}"
+                                        additionalText="{oGlobalModel>Description}"
+                                    />
+                                </ComboBox>
+
+                                <Label
+                                    text="Production Unit"
+                                    labelFor="prodUnitInput"
+                                />
+                                <ComboBox
+                                    id="dupprodUnitInput"
+                                    selectedKey="{context>/ProductionUnit}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                    showSecondaryValues="true"
+                                    items="{ path: 'oGlobalModel>/Units'}"
+                                >
+                                    <core:ListItem
+                                        key="{oGlobalModel>Value}"
+                                        text="{oGlobalModel>Value}"
+                                        additionalText="{oGlobalModel>Description}"
+                                    />
+                                </ComboBox>
+
+                                <Label
+                                    text="Setup Time"
+                                    labelFor="setupTimeInput"
+                                />
+                                <Input
+                                    id="dupsetupTimeInput"
+                                    type="Number"
+                                    value="{context>/SetupTime}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                />
+
+                                <Label
+                                    text="Production Supervisor"
+                                    labelFor="prodSuperInput"
+                                />
+                                <ComboBox
+                                    showSecondaryValues="true"
+                                    selectedKey="{context>/ProductionSupervisor}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                    items="{
+                                    path: 'oGlobalModel>/ProductionSuper'
+                                }"
+                                >
+                                    <core:ListItem
+                                        key="{oGlobalModel>Value}"
+                                        text="{oGlobalModel>Value}"
+                                        additionalText="{oGlobalModel>Description}"
+                                    />
+                                </ComboBox>
+                                <!-- <Input
+                                    id="dupprodSuperInput"
+                                    value="{context>/ProductionSupervisor}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                /> -->
+                                <core:Title />
+
+                                <Label
+                                    text="Interoperation"
+                                    labelFor="interOpInput"
+                                />
+                                <Input
+                                    id="dupinterOpInput"
+                                    type="Number"
+                                    value="{context>/Interoperation}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                />
+
+                                <Label
+                                    text="Overdelivery Tolerance Limit"
+                                    labelFor="overDeliveryInput"
+                                />
+                                <Input
+                                    id="dupoverDeliveryInput"
+                                    type="Number"
+                                    value="{context>/OverdeliveryToleranceLimit}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                />
+
+                                <Label
+                                    text="Underdelivery Tolerance Limit"
+                                    labelFor="underDeliveryInput"
+                                />
+                                <Input
+                                    id="dupunderDeliveryInput"
+                                    type="Number"
+                                    value="{context>/UnderdeliveryToleranceLimit}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                />
+                                <Label
+                                    text="Unlimited Delivery Indicator"
+                                    labelFor="unlimitedDeliveryInput"
+                                />
+                                <CheckBox
+                                    id="dupunlimitedDeliveryInput"
+                                    selected="{context>/UnlimitedDeliveryIndicator}"
+                                    editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                                />
+                            </form:content>
+                        </form:SimpleForm>
+                        <Label
+                            required="true"
+                            text="Comment :"
+                            labelFor="customer-comment-field"
+                            class="sapUiSmallMarginBegin sapUiSmallMarginEnd sapUiSmallMarginTop"
+                        />
+                        <TextArea
+                            width="60rem"
+                            class="sapUiLargeMarginBottom"
+                            value="{context>/CommentWork}"
+                            editable="{= ${context>/CurrentStep} === 'WorkSchedule' ? true : false}"
+                        />
+                    </WizardStep>
+                </Wizard>
+            </f:content>
+        </f:DynamicPage>
+    </App>
+</mvc:View>

@@ -1,0 +1,92 @@
+_schema-version: "3.2"
+ID: materialmastertaskui
+version: 1.0.1
+modules:
+- name: materialmastertaskui-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: materialmastertaskui-destination-service
+    parameters:
+      content-target: true
+  - name: materialmastertaskui_html_repo_host
+    parameters:
+      service-key:
+        name: materialmastertaskui_html_repo_host-key
+  - name: uaa_materialmastertaskui
+    parameters:
+      service-key:
+        name: uaa_materialmastertaskui-key
+  parameters:
+    content:
+      subaccount:
+        destinations:
+        - Name: mmtaskuiroute_materialmastertaskui_html_repo_host
+          ServiceInstanceName: materialmastertaskui-html5-app-host-service
+          ServiceKeyName: materialmastertaskui_html_repo_host-key
+          sap.cloud.service: mmtaskuiroute
+        - Authentication: OAuth2UserTokenExchange
+          Name: mmtaskuiroute_uaa_materialmastertaskui
+          ServiceInstanceName: materialmastertaskui-xsuaa-service
+          ServiceKeyName: uaa_materialmastertaskui-key
+          sap.cloud.service: mmtaskuiroute
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+- name: materialmastertaskui-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: materialmastertaskui_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - comboschmmtaskui.zip
+      name: comboschmmtaskui
+      target-path: resources/
+- name: comboschmmtaskui
+  type: html5
+  path: mm-taskui
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: materialmastertaskui-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        subaccount:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: materialmastertaskui-destination-service
+    service-plan: lite
+- name: materialmastertaskui_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: materialmastertaskui-html5-app-host-service
+    service-plan: app-host
+- name: uaa_materialmastertaskui
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: materialmastertaskui-xsuaa-service
+    service-plan: application
+parameters:
+  deploy_mode: html5-repo

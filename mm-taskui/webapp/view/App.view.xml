@@ -1,0 +1,209 @@
+<mvc:View
+    controllerName="com.bosch.mmtaskui.controller.App"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:smartField="sap.ui.comp.smartfield"
+    xmlns:m="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:table="sap.ui.table"
+>
+    <m:App id="app">
+        <m:Page>
+            <m:content>
+                <uxap:ObjectPageLayout id="ObjectPageLayout">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:expandedHeading>
+                                <m:Title 
+                                    text="Material Number : {context>/MaterialNumber}"
+                                />
+                            </uxap:expandedHeading>
+                              <uxap:expandedContent>
+                               <m:Title  text="Plant : {context>/Plant}" />
+                            </uxap:expandedContent>
+                           
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <uxap:ObjectPageHeaderContent>
+                            <uxap:content>
+                                <layout:VerticalLayout
+                                    class="sapUiMediumMarginEnd"
+                                >
+                                    <m:ObjectAttribute
+                                        title="Change Request Number"
+                                        text="{context>/changeReqNumber}"
+                                    />
+                                    <m:ObjectAttribute
+                                        title="Description"
+                                        text="{context>/Description}"
+                                    />
+                                </layout:VerticalLayout>
+                                <layout:VerticalLayout
+                                    class="sapUiMediumMarginEnd"
+                                >
+                                    <m:ObjectAttribute
+                                        title="Creation Time"
+                                        text="{context>/Creation_Time}"
+                                    />
+                                    <m:ObjectAttribute
+                                        title="Requested By"
+                                        text="{context>/Requested_By}"
+                                    />
+                                    <m:ObjectAttribute
+                                        title="Creation Date"
+                                        text="{context>/Creation_Date}"
+                                    />
+                                </layout:VerticalLayout>
+                                 <layout:VerticalLayout
+                                    class="sapUiLargeMarginEnd"
+                                >
+                                    <m:ObjectAttribute title="Status" />
+                                    <m:ObjectStatus
+                                        text="{
+        path: 'context>/Request_Status',
+        formatter: '.formatter.formatRequestStatus'
+    }"
+                                        state="Warning"
+                                    />
+                                </layout:VerticalLayout>
+                            </uxap:content>
+                        </uxap:ObjectPageHeaderContent>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection
+                            id="secMaterial"
+                            title="Material"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    title="Material Detail"
+                                >
+                                    <uxap:blocks>
+                                        <m:Table
+                                            id="tblMaterial"
+                                            items="{materialModel>/list}"
+                                        >
+                                            <m:columns>
+                                                <m:Column>
+                                                    <m:Text text="Material" />
+                                                </m:Column>
+                                                <m:Column>
+                                                    <m:Text
+                                                        text="Description"
+                                                    />
+                                                </m:Column>
+                                                <m:Column>
+                                                    <m:Text
+                                                        text="Material Group"
+                                                    />
+                                                </m:Column>
+                                                <m:Column>
+                                                    <m:Text text="Actions" />
+                                                </m:Column>
+                                            </m:columns>
+
+                                            <m:items>
+                                                <m:ColumnListItem>
+                                                    <m:cells>
+                                                        <m:Text
+                                                            text="{materialModel>MATNR}"
+                                                        />
+                                                        <m:Text
+                                                            text="{materialModel>MAKT_MAKTX}"
+                                                        />
+                                                        <m:Text
+                                                            text="{materialModel>MATKL}"
+                                                        />
+
+                                                        <m:Button
+                                                            icon="sap-icon://overflow"
+                                                            type="Transparent"
+                                                            press=".onMaterialMenuPress"
+                                                        />
+                                                    </m:cells>
+                                                </m:ColumnListItem>
+                                            </m:items>
+                                        </m:Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection
+                            id="secPlant"
+                            title="Logistics"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection
+                                    title="Logistics Details"
+                                >
+                                    <uxap:blocks>
+                                        <m:Table
+                                            id="tblPlant"
+                                            items="{plantModel>/list}"
+                                        >
+                                            <m:columns>
+                                                <m:Column>
+                                                    <m:Text text="Logistic" />
+                                                </m:Column>
+                                                <m:Column>
+                                                    <m:Text text="Material" />
+                                                </m:Column>
+                                                <m:Column>
+                                                    <m:Text text="Status" />
+                                                </m:Column>
+                                                <m:Column>
+                                                    <m:Text text="MRP Type" />
+                                                </m:Column>
+                                                <m:Column hAlign="End">
+                                                    <m:Text text="Actions" />
+                                                </m:Column>
+                                            </m:columns>
+
+                                            <m:items>
+                                                <m:ColumnListItem>
+                                                    <m:cells>
+                                                        <m:Text
+                                                            text="{plantModel>WERKS}"
+                                                        />
+                                                        <m:Text
+                                                            text="{plantModel>mat_plant_MATNR}"
+                                                        />
+                                                        <m:Text
+                                                            text="{plantModel>MMSTA}"
+                                                        />
+                                                        <m:Text
+                                                            text="{plantModel>DISMM}"
+                                                        />
+
+                                                        <m:Button
+                                                            icon="sap-icon://overflow"
+                                                            type="Transparent"
+                                                            press=".onPlantMenuPress"
+                                                        />
+                                                    </m:cells>
+                                                </m:ColumnListItem>
+                                            </m:items>
+                                        </m:Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+
+
+                      
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </m:content>
+        </m:Page>
+    </m:App>
+</mvc:View>
